@@ -10,9 +10,18 @@ better or worse for certain groups.
 
 My exploratory data analysis on this dataset can be found [here](https://msanch023.github.io/lolanalysis/).
 
+## At a glance
+
+- **Question:** Can post-game team statistics predict whether a professional League of Legends team won?
+- **Data:** 2022 professional match data from Oracle's Elixir (149,401 rows, 56 columns).
+- **Approach:** Random Forest classifier in a scikit-learn pipeline (StandardScaler, OneHotEncoder, GridSearchCV), then a permutation-test fairness check between blue and red side.
+- **Results:** Baseline model (2 features) about 70% accuracy; final model (8 features) about 90% accuracy. The fairness test gave a p-value of 0.012, so the model's precision differs between sides.
+- **Tools:** Python, pandas, scikit-learn, Plotly, Jekyll (GitHub Pages).
+- **Related:** [Exploratory analysis of the same dataset](https://msanch023.github.io/lolanalysis/)
+
 ## Introduction
 
-The data set I used was taken from [Oracle's Elixer](https://oracleselixir.com/tools/downloads) and contains information on
+The data set I used was taken from [Oracle's Elixir](https://oracleselixir.com/tools/downloads) and contains information on
 professional league of legends matches from 2022. This data set contains
 149401 rows and 56 columns. There are 12 rows per game with 10 of the
 rows containing information about the players and the last 2 containing
@@ -34,7 +43,7 @@ ratio of correct to the total number of predictions made.
 
 ## Baseline Model
 
-The predictive model I used was the Random Tree Classifier because of its effectiveness 
+The predictive model I used was the Random Forest Classifier because of its effectiveness 
 in prediction tasks. I think that the way it minimizes over fitting while providing a 
 natural way of deducing the importance of different features when making predictions 
 made it a good fit for this project. 
@@ -57,7 +66,7 @@ This nets the team a very large chunk of gold.
 
 ### Encoding: 
 I used `StandardScaler()` on `golddiffat15` in order to ensure a set of normalized 
-values that wont infuence the model in the bad way since it might have different scale 
+values that won't influence the model in a bad way since it might have different scale 
 compared to other features. 
 For `firsttothreetowers` I used `OneHotEncoder()` to ensure the model would be able 
 to understand what kind of categorical variable it was working with.
@@ -76,7 +85,7 @@ final model. This is a fine baseline but I know I can do much better.
 
 ## Final Model
 
-I decided to stick with the Random Tree Classifier for my final model and instead 
+I decided to stick with the Random Forest Classifier for my final model and instead 
 opted to add more features for it to work with. For this model I added 6 more features 
 in an attempt to really capture the essence of a game in League of Legends game while 
 using interesting features instead of just looking at features that would be a dead giveaway 
@@ -109,7 +118,7 @@ This nets the team a very large chunk of gold.
 
 ### Hyperparameter Tuning: 
 
-I ended up keeping it simple and used to `GridSearchCV()` to tune my hyper parameters. 
+I ended up keeping it simple and used `GridSearchCV()` to tune my hyper parameters. 
 These were the best performing hyperparameters: 
  - `classifier__max_depth`: 10
  - `classifier__n_estimators`: 100
@@ -167,7 +176,7 @@ that the opposing side has to get over a wall or walk around to get access. This
 might sound simple but is in fact a huge factor in whether a team gets the objective 
 or not.
 
-![Neutral Objectives](/assets/Neutral-objectives-in-the-LOL-map.png)
+![Neutral Objectives](assets/Neutral-objectives-in-the-LOL-map.png)
 Scientific Figure on ResearchGate. Available from: https://www.researchgate.net/figure/Neutral-objectives-in-the-LOL-map_fig3_367962142 [accessed 13 Dec, 2023]
 
 ### Evaluation Metric:
@@ -198,47 +207,4 @@ positive predictions.
 
 In conclusion, there is statistical evidence pointing to an unfairness between the two groups. 
 With a p-value lower than the significance level, there is evidence to reject the null 
-hypothesis. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+hypothesis.
